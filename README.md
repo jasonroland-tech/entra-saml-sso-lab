@@ -45,6 +45,26 @@ sequenceDiagram
 
 ---
 
+## Prerequisites
+
+| Need | Details |
+| --- | --- |
+| Role | Application Administrator or Cloud Application Administrator |
+| License | Entra ID P1 or P2 to assign the app to a group (a trial works) |
+| Group | `DYN-Clinical-Staff` from [Lab 3](https://github.com/jasonroland-tech/identity-lifecycle-jml-lab) |
+| App account | A free account on the Microsoft Entra SAML Toolkit site |
+| Software | None. Optional: a browser SAML tracer extension for troubleshooting |
+
+## Naming conventions
+
+| Item | Pattern | Example |
+| --- | --- | --- |
+| Enterprise app | The gallery name, unchanged | `Microsoft Entra SAML Toolkit` |
+| Access group | Assign apps to groups, never to individuals | `DYN-Clinical-Staff` |
+| Sign in name (NameID) | The user's UPN | `user@<tenant>.onmicrosoft.com` |
+
+---
+
 ## How it works
 
 ### 1. Add the app from the gallery
@@ -87,6 +107,17 @@ Started at the app's login page, was sent to Microsoft to sign in, and came back
 
 ---
 
+## Verification checklist
+
+- [x] App added from the gallery
+- [x] Access assigned to a group
+- [x] Entity ID, Reply URL and Sign on URL match on both sides
+- [x] Entra's signing certificate uploaded to the toolkit
+- [x] Sign in from the app sends the user to Microsoft and back, signed in
+- [x] No app password used
+
+---
+
 ## Troubleshooting and lessons learned
 
 - **The SAML URLs always come from the app's side:** the vendor's guide, the app's SSO settings page, or its metadata file. Entra and Okta never invent them.
@@ -95,6 +126,12 @@ Started at the app's login page, was sent to Microsoft to sign in, and came back
 - **The app still needs to know the user.** The toolkit matches the incoming NameID (email) to a registered user, the same way real apps need a matching account or just in time provisioning.
 
 ---
+
+## Cleanup
+
+1. Entra admin center > **Enterprise apps** > Microsoft Entra SAML Toolkit > **Properties** > **Delete**.
+2. In the toolkit, delete the SSO configuration and your account.
+3. If you keep it, put the certificate's expiry date (3 years) on a calendar.
 
 ## What I'd do in production
 
